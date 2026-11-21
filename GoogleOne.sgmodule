@@ -6,4 +6,4 @@
 hostname = %APPEND% one.google.com
 
 [Script]
-GoogleOne-20TB = type=http-response, pattern=^https://one\.google\.com/ai\?, requires-body=1, max-size=8388608, script-path=https://raw.githubusercontent.com/你的用户名/googleone-module/main/g1.js
+GoogleOne-20TB = type=http-response, pattern=^https://one\.google\.com/ai\?, requires-body=1, max-size=8388608, script-path=https://raw.githubusercontent.com/looksky888/googleone-module/main/g1.js
