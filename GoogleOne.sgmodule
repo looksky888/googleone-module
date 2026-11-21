@@ -1,0 +1,9 @@
+#!name = Google One 20TB
+#!desc = one.google.com/ai 响应体替换：20tb.m.v2 → 20tb.m ｜ 30tb.ai.pro.m → 30tb.m
+#!system = ios, mac
+
+[MITM]
+hostname = %APPEND% one.google.com
+
+[Script]
+GoogleOne-20TB = type=http-response, pattern=^https://one\.google\.com/ai\?, requires-body=1, max-size=8388608, script-path=https://raw.githubusercontent.com/你的用户名/googleone-module/main/g1.js
