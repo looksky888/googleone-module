@@ -1,9 +1,12 @@
-#!name = Google One 20TB
-#!desc = one.google.com/ai 响应体替换：20tb.m.v2 → 20tb.m ｜ 30tb.ai.pro.m → 30tb.m
+#!name = Google One 30TB & 20TB
+#!desc = one.google.com 响应体替换：g1.ios.30tb.ai.pro.m → com.google.one.30tb.m / com.google.GoogleMobile.30tb.m（自动识别 App）｜ g1.ios.20tb.m.v2 → g1.ios.20tb.m
 #!system = ios, mac
+
+[Rule]
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN,one.google.com)),REJECT-NO-DROP
 
 [MITM]
 hostname = %APPEND% one.google.com
 
 [Script]
-GoogleOne-20TB = type=http-response, pattern=^https://one\.google\.com/ai\?, requires-body=1, max-size=8388608, script-path=https://raw.githubusercontent.com/looksky888/googleone-module/main/g1.js
+GoogleOne-30TB = type=http-response, pattern=^https:\/\/one\.google\.com\/(?:u\/\d+\/)?(?:ai|plans|subscribe|upsell|about\/plans)(?:[/?#]|$), requires-body=1, max-size=8388608, script-path=https://raw.githubusercontent.com/looksky888/googleone-module/main/g1.js
