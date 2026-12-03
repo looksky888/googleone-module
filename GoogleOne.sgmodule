@@ -1,5 +1,5 @@
-#!name = Google One 30TB
-#!desc = one.google.com 响应体替换：g1.ios.20tb.m.v2 → com.google.Gmail.30tb.m ｜ g1.ios.30tb.ai.pro.m → One / GoogleMobile / Gmail 30tb.m
+#!name = Google One 30TB (多通道分按钮版)
+#!desc = 20TB月→Gmail ｜ 30TB月→GoogleMobile ｜ Pro2TB月→Chrome ｜ Pro2TB年→Maps ｜ 100GB月→Calendar ｜ 2TB月→One
 #!system = ios, mac
 
 [Rule]
@@ -9,4 +9,4 @@ AND,((PROTOCOL,UDP),(DEST-PORT,443)),REJECT-NO-DROP
 hostname = %APPEND% one.google.com
 
 [Script]
-GoogleOne-30TB = type=http-response, pattern=^https:\/\/one\.google\.com\/, requires-body=1, max-size=8388608, script-path=https://raw.githubusercontent.com/looksky888/googleone-module/main/g1.js?v=2
+GoogleOne-30TB = type=http-response, pattern=^https:\/\/one\.google\.com\/, requires-body=1, max-size=8388608, script-path=https://raw.githubusercontent.com/looksky888/googleone-module/main/g1.js?v=3

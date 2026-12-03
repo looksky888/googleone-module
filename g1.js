@@ -1,33 +1,23 @@
 var body = ($response && $response.body) || "";
 if (typeof body === "string" && body) {
-  var req = typeof $request === "object" && $request ? $request : {};
-  var url = req.url || "";
-  var headers = req.headers || {};
-  var ua = headers["User-Agent"] || headers["user-agent"] || "";
-  if (!ua) {
-    for (var k in headers) {
-      if (k.toLowerCase() === "user-agent") {
-        ua = String(headers[k] || "");
-        break;
-      }
-    }
-  }
-
-  var target30tb = "com.google.one.30tb.m";
-  if (/\bGmail\b|com\.google\.Gmail/i.test(ua) || /[?&]utm_source=gmail\b/i.test(url)) {
-    target30tb = "com.google.Gmail.30tb.m";
-  } else if (/\bGSA\/|GoogleMobile/i.test(ua) || /[?&]utm_source=(?:gsa|google[_-]?app)\b/i.test(url)) {
-    target30tb = "com.google.GoogleMobile.30tb.m";
-  }
+  // 页面不同套餐按钮 -> 对应宿主 App 的 30TB SKU
+  var SKU_MAP = {
+    "g1.ios.20tb.m.v2": "com.google.Gmail.30tb.m",          // Ultra 20TB 月付 -> Gmail
+    "g1.ios.30tb.ai.pro.m": "com.google.GoogleMobile.30tb.m", // Ultra 30TB 月付 -> Google App
+    "g1.ios.30tb.m": "com.google.GoogleMobile.30tb.m",
+    "g1.ios.2tb.ai.m": "com.google.chrome.ios.30tb.m",      // AI Pro 2TB 月付 -> Chrome
+    "g1.ios.2tb.ai.a": "com.google.Maps.30tb.m",            // AI Pro 2TB 年付 -> Google Maps
+    "g1.ios.2tb.ai.y": "com.google.Maps.30tb.m",
+    "g1.ios.100gb.m": "com.google.calendar.30tb.m",         // 100GB 月付 -> Google Calendar
+    "g1.ios.2tb.m": "com.google.one.30tb.m"                 // 普通 2TB 月付 -> Google One
+  };
 
   var out = body.replace(
-    /(^|[^A-Za-z0-9._@%-])(g1(?:\.|\\u002e|\\x2e)ios(?:\.|\\u002e|\\x2e)(?:20tb(?:\.|\\u002e|\\x2e)m(?:\.|\\u002e|\\x2e)v2|30tb(?:\.|\\u002e|\\x2e)ai(?:\.|\\u002e|\\x2e)pro(?:\.|\\u002e|\\x2e)m|30tb(?:\.|\\u002e|\\x2e)m))(?=$|(?!\\u002e|\\x2e)[^A-Za-z0-9._-])/gi,
-    function (match, prefix, sku) {
-      var normalized = sku.replace(/\\u002e|\\x2e/gi, ".").toLowerCase();
-      if (normalized === "g1.ios.20tb.m.v2") {
-        return prefix + "com.google.Gmail.30tb.m";
-      }
-      return prefix + target30tb;
+    /(^|[^A-Za-z0-9._@%-])(g1(?:\.|\\u002e|\\x2e)ios(?:\.|\\u002e|\\x2e)[A-Za-z0-9_-]+(?:(?:\.|\\u002e|\\x2e)[A-Za-z0-9_-]+)*)(?=$|(?!\\u002e|\\x2e)[^A-Za-z0-9._-])/gi,
+    function (match, prefix, rawSku) {
+      var key = rawSku.replace(/\\u002e|\\x2e/gi, ".").toLowerCase();
+      var target = SKU_MAP[key];
+      return target ? prefix + target : match;
     }
   );
 
