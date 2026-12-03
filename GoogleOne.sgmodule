@@ -2,11 +2,8 @@
 #!desc = 20TB月→Gmail ｜ 30TB月→GoogleMobile ｜ Pro2TB月→Chrome ｜ Pro2TB年→Maps ｜ 100GB月→Calendar ｜ 2TB月→One
 #!system = ios, mac
 
-[Rule]
-AND,((PROTOCOL,UDP),(DEST-PORT,443)),REJECT-NO-DROP
-
 [MITM]
 hostname = %APPEND% one.google.com
 
 [Script]
-GoogleOne-30TB = type=http-response, pattern=^https:\/\/one\.google\.com\/, requires-body=1, max-size=8388608, script-path=https://raw.githubusercontent.com/looksky888/googleone-module/main/g1.js?v=3
+GoogleOne-30TB = type=http-response, pattern=^https://one\.google\.com/(?:u/\d+/)?(?:ai|plans|storage|upsell|subscribe|about/plans)(?:[/?#]|$), requires-body=1, max-size=8388608, script-path=https://raw.githubusercontent.com/looksky888/googleone-module/main/g1-multi.js
