@@ -1,0 +1,10 @@
+#!name=Google One 30TB - Maps
+#!desc=Google One AI 订阅套餐响应重写 (Google Maps 通道)
+
+[Body Rewrite]
+http-response ^https://one\.google\.com/ai\?.*$ g1\.ios\.20tb\.m\.v2 com.google.Maps.30tb.m
+http-response ^https://one\.google\.com/(u/[0-9]+/)?(plans|storage|upsell).*$ g1\.ios\.20tb\.m\.v2 com.google.Maps.30tb.m
+
+[MITM]
+enable = true
+hostname = %APPEND% one.google.com

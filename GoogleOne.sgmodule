@@ -1,10 +1,15 @@
-#!name = Google One 30TB (本地秒切面板版)
-#!desc = 手机浏览器打开 https://one.google.com/switch 一键切换 Gmail / Chrome / GoogleMobile / Maps / Calendar / One
-#!system = ios, mac
+#!name=Google One 30TB - All-in-One Rewrite
+#!desc=Google One AI 订阅套餐响应重写（默认 GoogleMobile；/plans 走 One；链接带 app=gmail|chrome|maps|calendar|one 自动分流）
+
+[Body Rewrite]
+http-response ^https://one\.google\.com/ai\?.*(app|utm_source)=gmail.*$ g1\.ios\.20tb\.m\.v2 com.google.Gmail.30tb.m
+http-response ^https://one\.google\.com/ai\?.*(app|utm_source)=chrome.*$ g1\.ios\.20tb\.m\.v2 com.google.chrome.ios.30tb.m
+http-response ^https://one\.google\.com/ai\?.*(app|utm_source)=maps.*$ g1\.ios\.20tb\.m\.v2 com.google.Maps.30tb.m
+http-response ^https://one\.google\.com/ai\?.*(app|utm_source)=calendar.*$ g1\.ios\.20tb\.m\.v2 com.google.calendar.30tb.m
+http-response ^https://one\.google\.com/ai\?.*(app|utm_source)=one.*$ g1\.ios\.20tb\.m\.v2 com.google.one.30tb.m
+http-response ^https://one\.google\.com/(u/[0-9]+/)?plans.*$ g1\.ios\.20tb\.m\.v2 com.google.one.30tb.m
+http-response ^https://one\.google\.com/ai\?.*$ g1\.ios\.20tb\.m\.v2 com.google.GoogleMobile.30tb.m
 
 [MITM]
+enable = true
 hostname = %APPEND% one.google.com
-
-[Script]
-GoogleOne-Switch = type=http-request, pattern=^https://one\.google\.com/switch/?(?:\?.*)?$, script-path=https://raw.githubusercontent.com/looksky888/googleone-module/main/g1-switch.js
-GoogleOne-Rewrite = type=http-response, pattern=^https://one\.google\.com/(?:u/\d+/)?(?:ai|plans|storage|upsell|subscribe|about/plans)(?:[/?#]|$), requires-body=1, max-size=8388608, script-path=https://raw.githubusercontent.com/looksky888/googleone-module/main/g1-rewrite-v2.js
